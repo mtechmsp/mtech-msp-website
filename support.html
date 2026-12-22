@@ -1,232 +1,55 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MTech MSP | Support Portal</title>
-  <meta name="description" content="Open a new support ticket or check the status of an existing request." />
-  <meta name="theme-color" content="#E86A56" />
-
-  <style>
-    :root{
-      --brand: #E86A56;
-      --ink: #312F30;
-      --muted: #6b7280;
-      --line: #e5e7eb;
-      --soft: #fff3f0;
-      --shadow: 0 10px 30px rgba(0,0,0,.08);
-      --radius: 18px;
-    }
-    
-    .syncroFrame{
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  overflow: hidden;           /* IMPORTANT: crops content */
-  background: #fff;
-  box-shadow: 0 10px 30px rgba(0,0,0,.08);
-
-  height: 760px;              /* adjust if needed */
-}
-
-.syncroFrame iframe{
-  width: 100%;
-  height: 920px;              /* taller than wrapper so bottom gets clipped */
-  border: 0;
-  display: block;
-}
-    *{ box-sizing:border-box; }
-    body{
-      margin:0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 15% 25%, rgba(232,106,86,.35), transparent 45%),
-        radial-gradient(circle at 85% 0%, rgba(232,106,86,.25), transparent 55%),
-        linear-gradient(180deg, #fff5f1 0%, #ffffff 70%);
-    }
-    a{ color: inherit; text-decoration:none; }
-    .wrap{ max-width:1100px; margin:0 auto; padding:22px; }
-
-    /* Header matches your site */
-    .top{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:14px;
-      padding:6px 0;
-    }
-    .brand{
-      display:flex;
-      align-items:center;
-      gap:12px;
-      background:transparent;
-      padding:0;
-      line-height:0;
-    }
-    .brand img{ height:96px; width:auto; display:block; }
-
-    .nav{
-      display:flex;
-      align-items:center;
-      gap:14px;
-      flex-wrap:wrap;
-      justify-content:flex-end;
-    }
-    .chip{
-      border: 1px solid rgba(232,106,86,.45);
-      background: rgba(255,255,255,.95);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: .2px;
-      transition: all .2s ease;
-      box-shadow: 0 6px 16px rgba(0,0,0,.06);
-    }
-    .chip:hover{
-      background: rgba(232,106,86,.15);
-      border-color: var(--brand);
-      transform: translateY(-3px);
-      box-shadow: 0 10px 22px rgba(0,0,0,.1);
-    }
-    .support-icon{
-      background: linear-gradient(135deg, var(--brand), #ff7a65);
-      color:#fff;
-      border:none;
-      font-weight:700;
-      box-shadow: 0 8px 22px rgba(232,106,86,.35);
-    }
-    .support-icon:hover{
-      transform: translateY(-4px);
-      box-shadow: 0 14px 30px rgba(232,106,86,.45);
-    }
-
-    /* Page content */
-    .panel{
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.78);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      overflow:hidden;
-    }
-    .hero{ padding: 22px; margin-top: 10px; }
-    h1{ margin:0 0 8px; font-size: 28px; letter-spacing:-.4px; }
-    .sub{ margin:0; color: var(--muted); line-height:1.55; }
-
-    .actions{
-      display:flex;
-      gap:12px;
-      flex-wrap:wrap;
-      margin-top:14px;
-    }
-    .btn{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      gap:10px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background:#fff;
-      font-weight:750;
-      font-size:14px;
-    }
-    .btnPrimary{
-      background: var(--brand);
-      border-color: rgba(0,0,0,.05);
-      color:#fff;
-    }
-    .btnPrimary:hover{ filter: brightness(.97); }
-
-    /* Embed area */
-    .embedWrap{
-      margin-top:14px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      overflow:hidden;
-      background:#fff;
-      position: relative;
-    }
-    
-    /* Fallback message if iframe is blocked */
-    .fallback{
-      display:none;
-      padding: 18px;
-      border-top: 1px solid var(--line);
-      background: rgba(255,255,255,.95);
-    }
-    .fallback p{ margin:0 0 10px; color: var(--muted); }
-    .note{ font-size: 13px; color: var(--muted); margin-top: 10px; }
-
-    footer{
-      margin: 18px 0 6px;
-      color: var(--muted);
-      font-size: 13px;
-      display:flex;
-      align-items:center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    @media (max-width: 700px){
-      .brand img{ height: 74px; }
-      iframe{ height: 1200px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support Ticket Portal | MTech MSP</title>
+<meta name="description" content="Open a support request or look up your existing ticket with MTech MSP.">
+<meta name="theme-color" content="#FF664C">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b1718;--muted:#5a5f6b;--orange:#ff664c;--orange-deep:#c8431f;--peach:#fff1ec;--line:#ece7e2;--soft:#faf8f6;--maxw:1120px}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fff}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}h1,h2,h3{letter-spacing:-.035em;line-height:1.12;margin:0;font-weight:800}p{margin:0}.wrap{max-width:var(--maxw);margin:auto;padding:0 24px}.icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{background:#fff;border-bottom:1px solid var(--line)}.nav{display:flex;align-items:center;gap:24px;min-height:76px}.logo{margin-right:auto}.logo img{width:154px;height:auto}.nav-links{display:flex;align-items:center;gap:24px}.nav-links a{font-size:15px;font-weight:600;color:var(--muted)}.nav-links a:hover,.nav-links a[aria-current=page]{color:var(--orange-deep)}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 21px;min-height:48px;font:700 16px/1.3 Inter,sans-serif;border-radius:999px;border:1.5px solid transparent;cursor:pointer;transition:background .15s,transform .15s}.button:hover{transform:translateY(-1px)}.button.primary{background:var(--orange);color:var(--ink)}.button.primary:hover{background:#ff5434}.button.dark{background:var(--ink);color:white}.button.dark:hover{background:#383033}.button.outline{border-color:var(--line);background:white}.button.outline:hover{border-color:var(--orange)}.button.full{width:100%;margin-top:8px}.button .icon{width:19px;height:19px}
+.hero{padding:54px 0 46px;background:linear-gradient(180deg,var(--peach),#fff9f7 74%,#fff)}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.15em;color:var(--orange-deep);text-transform:uppercase;margin-bottom:14px}.hero h1{font-size:clamp(38px,5vw,56px);max-width:760px;margin-bottom:16px}.hero p{font-size:18px;color:var(--muted);max-width:660px}
+.portal{padding:0 0 64px}.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:stretch}.card{border:1px solid var(--line);border-radius:24px;background:#fff;padding:30px;box-shadow:0 12px 35px -26px rgba(27,23,24,.35)}.card-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}.icon-box{width:46px;height:46px;border-radius:14px;background:var(--peach);color:var(--orange-deep);display:flex;align-items:center;justify-content:center;flex:none}.card h2{font-size:25px}.card>p{color:var(--muted);margin-bottom:24px}.field{margin-bottom:16px}.name-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}input{width:100%;height:50px;border:1.5px solid var(--line);border-radius:12px;background:var(--soft);padding:0 14px;font:inherit;color:var(--ink);min-width:0}input::placeholder{color:#76767d}input:focus{border-color:var(--orange);outline:none;box-shadow:0 0 0 3px #ff664c22}a:focus-visible,button:focus-visible{outline:3px solid #ff664c88;outline-offset:3px}.hint{margin-top:12px;color:var(--muted);font-size:13px}.right-column{display:flex;flex-direction:column;gap:20px}.right-column .card{flex:1}.ticket-actions{display:grid;gap:12px}.ticket-actions .button{justify-content:space-between;border-radius:14px}.ticket-actions .arrow{font-size:20px}.contact-card{background:var(--soft);box-shadow:none}.contact-card p{margin:8px 0 16px;color:var(--muted)}.contact-links{display:flex;flex-wrap:wrap;gap:10px}.contact-links .button{font-size:14px;min-height:43px}.contact-links .button:hover{color:var(--orange-deep)}
+.site-footer{display:grid;justify-items:center;gap:14px;padding:46px 20px;text-align:center;border-top:1px solid var(--line);background:#f4f6f8}.site-footer img{width:150px;height:54px;object-fit:contain}.site-footer p{max-width:620px;color:var(--muted);font-size:16px}.footer-contact,.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;font-weight:800}.footer-contact span,.copyright{color:#6f686b;font-size:.9rem}.footer-links{font-size:.92rem}.footer-contact a:hover,.footer-links a:hover{color:var(--orange-deep)}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.nav{gap:12px;min-height:68px}.nav-links{gap:14px}.nav-links .home-link{display:none}.nav .button{font-size:14px;padding:10px 14px;min-height:44px}.hero{padding:38px 0 30px}.portal{padding-bottom:40px}.card{padding:24px}}
+@media(max-width:480px){.wrap{padding:0 18px}.logo img{width:115px}.nav-links{display:none}.hero h1{font-size:39px}.card{padding:20px;border-radius:20px}.name-row{grid-template-columns:1fr;gap:0}.card h2{font-size:23px}.contact-links{display:grid;grid-template-columns:1fr}.site-footer{padding:36px 18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
-
 <body>
-  <div class="wrap">
-    <div class="top">
-      <div class="brand">
-        <a href="/"><img src="assets/mtech-logo-transparent.png" alt="MTech MSP logo" /></a>
-      </div>
-
-      <div class="nav">
-        <a class="chip" href="/#services">Services</a>
-        <a class="chip" href="/#support">Support</a>
-        <a class="chip" href="/#contact">Contact</a>
-        <a class="chip support-icon" href="https://mtechmsp.screenconnect.com/" target="_blank" rel="noopener">🖥 Remote Support</a>
-      </div>
-    </div>
-
-    <div class="panel hero">
-      <h1>Support Portal</h1>
-      <p class="sub">
-        Start a new service ticket or check the status of an existing request.
-      </p>
-
-      <div class="actions">
-        <a class="btn btnPrimary" href="https://mtechmsp.syncromsp.com/check_ins" target="_blank" rel="noopener">Open Ticket Portal</a>
-        <a class="btn" href="mailto:support@mtechmsp.com?subject=Support%20Request%20-%20MTech%20MSP">Email Support</a>
-        <a class="btn" href="tel:+17189086529">Call 718-908-6529</a>
-      </div>
-
-     <div class="syncroFrame">
-  <iframe
-    src="https://mtechmsp.syncromsp.com/check_ins"
-    title="Support Ticket Portal"
-    loading="lazy">
-  </iframe>
+<header><div class="wrap nav">
+<a href="/" class="logo" aria-label="MTech MSP home"><img src="/assets/mtech-logo-transparent.png" alt="MTech MSP"></a>
+<nav class="nav-links" aria-label="Main navigation"><a class="home-link" href="/">Home</a><a href="/#services">Services</a><a href="/support.html" aria-current="page">Support</a><a href="/#contact">Contact</a></nav>
+<a class="button dark" href="https://mtechmsp.screenconnect.com/" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>Remote support</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap"><div class="eyebrow">MTech MSP · Help desk</div><h1>How can we help?</h1><p>Start a new support request, check the status of an existing ticket, or connect with our team.</p></div></section>
+<section class="portal" aria-label="Support options"><div class="wrap grid">
+<article class="card"><div class="card-head"><div class="icon-box"><svg class="icon" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6m-3-3h6"/></svg></div><h2>Start a new ticket</h2></div>
+<p>Enter your contact details to get started. You'll describe your issue on the next step in Syncro.</p>
+<form action="https://mtechmsp.syncromsp.com/check_ins/ticket_info" method="get" accept-charset="UTF-8">
+<div class="name-row"><div class="field"><label for="lead_first_name">First name</label><input name="lead[first_name]" id="lead_first_name" type="text" autocomplete="given-name" maxlength="255" required placeholder="First name"></div><div class="field"><label for="lead_last_name">Last name</label><input name="lead[last_name]" id="lead_last_name" type="text" autocomplete="family-name" maxlength="255" required placeholder="Last name"></div></div>
+<div class="field"><label for="lead_phone">Phone</label><input name="lead[phone]" id="lead_phone" type="tel" autocomplete="tel" maxlength="255" placeholder="(555) 123-4567"></div>
+<div class="field"><label for="lead_email">Email address</label><input name="lead[email]" id="lead_email" type="email" autocomplete="email" maxlength="255" placeholder="you@company.com"></div>
+<button type="submit" name="commit" value="Get Started" class="button primary full">Get started <span aria-hidden="true">→</span></button>
+<p class="hint">Continues securely to our ticketing system. Please don't include passwords or other sensitive information in support requests.</p>
+</form></article>
+<div class="right-column"><article class="card"><div class="card-head"><div class="icon-box"><svg class="icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg></div><h2>Existing tickets</h2></div>
+<p>Have a ticket already? Look up its status using your ticket number and last name, or sign into your customer portal.</p>
+<div class="ticket-actions">
+<a class="button dark" href="https://mtechmsp.syncromsp.com/check_ins">Look up a ticket <span class="arrow" aria-hidden="true">→</span></a>
+<a class="button outline" href="https://mtechmsp.syncromsp.com/my_profile">Customer portal sign-in <span class="arrow" aria-hidden="true">→</span></a></div></article>
+<article class="card contact-card"><div class="card-head"><div class="icon-box"><svg class="icon" viewBox="0 0 24 24"><path d="M4 13v-3a8 8 0 0 1 16 0v3m-16 0a2 2 0 0 1 2-2h2v7H6a2 2 0 0 1-2-2zm16 0a2 2 0 0 0-2-2h-2v7h2a2 2 0 0 0 2-2zm0 3c0 3-3 5-6 5h-2"/></svg></div><h2>Need to reach us?</h2></div><p>Contact our help desk by phone or email.</p><div class="contact-links"><a class="button outline" href="tel:+17189086529">(718) 908-6529</a><a class="button outline" href="mailto:support@mtechmsp.com">Email support</a></div></article>
 </div>
-
-        <div class="fallback" id="fallback">
-          <p>
-            Your browser blocked the embedded portal. No worries — click below to open it directly:
-          </p>
-          <a class="btn btnPrimary" href="https://mtechmsp.syncromsp.com/check_ins" target="_blank" rel="noopener">Open Ticket Portal</a>
-          <div class="note">Tip: If you prefer, you can also email support@mtechmsp.com with screenshots and the best callback number.</div>
-        </div>
-
-    <footer>
-      <span>© <span id="y"></span> MTech MSP. All rights reserved.</span>
-      <span>US-based MSP providing remote IT support</span>
-    </footer>
-  </div>
-
-  <script>
-    document.getElementById("y").textContent = new Date().getFullYear();
-  </script>
-</body>
-</html>
+</div></section>
+</main>
+<footer class="site-footer"><a href="/" aria-label="MTech MSP home"><img src="/assets/mtech-logo-transparent.png" alt="MTech MSP logo"></a><p>Managed IT support, cybersecurity, cloud services, and technology care for growing businesses across New York, New Jersey, and surrounding areas.</p><div class="footer-contact"><a href="tel:+17189086529">(718) 908-6529</a><a href="mailto:info@mtechmsp.com">info@mtechmsp.com</a><a href="https://www.google.com/maps/search/?api=1&amp;query=1352+53rd+St%2C+Brooklyn%2C+NY+11219" target="_blank" rel="noopener noreferrer">1352 53rd St, Brooklyn, NY 11219</a></div><div class="footer-links"><a href="/">Home</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a></div><span class="copyright">© 2026 MTech MSP. All rights reserved.</span></footer>
+</body></html>
